@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фри лудка Зохера ⭐</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080a14;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+header{
+ background:#111629;padding:18px 5%;
+ border-bottom:1px solid #293451;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:23px;font-weight:900;color:#ffd65a}
+.balance{
+ background:#222d49;padding:12px 18px;
+ border-radius:12px;color:#ffd65a;font-weight:bold;
+}
+.container{max-width:1100px;margin:auto;padding:25px}
+.profile{
+ background:linear-gradient(120deg,#263e72,#20213f);
+ padding:25px;border-radius:18px;
+ margin-bottom:25px;display:flex;
+ justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;
+}
+.muted{color:#aab4d1;font-size:13px}
+.tabs{display:flex;gap:10px;overflow-x:auto;margin-bottom:25px}
+.tab{
+ padding:13px 18px;border:1px solid #344263;
+ border-radius:10px;background:#171e33;
+ color:white;cursor:pointer;white-space:nowrap;
+}
+.tab.active{background:#ffd65a;color:#171717}
+.section{display:none}
+.section.active{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.title{margin-bottom:20px;font-size:26px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px;
+}
+.card{
+ background:linear-gradient(145deg,#1c2540,#11182c);
+ border:1px solid #344263;padding:20px;
+ border-radius:17px;text-align:center;
+ transition:.25s;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px);border-color:#ffd65a}
+.emoji{font-size:60px;margin:12px}
+.card h3{margin:10px 0}
+.card p{color:#aab4d1;font-size:14px;margin:8px 0}
+.price{color:#ffd65a;font-weight:bold;margin:12px}
+button{
+ border:0;background:#ffd65a;color:#171717;
+ padding:12px 20px;border-radius:9px;
+ cursor:pointer;font-weight:bold;transition:.2s;
+}
+button:hover{transform:scale(1.04);background:#ffe58d}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.game{
+ background:linear-gradient(145deg,#1b2540,#11172a);
+ border:1px solid #344263;border-radius:18px;
+ padding:25px;text-align:center;margin-bottom:20px;
+}
+.result{font-size:22px;margin:20px 0;min-height:35px;color:#ffd65a}
+input{
+ background:#252e49;color:white;border:1px solid #414e70;
+ border-radius:8px;padding:12px;width:100%;margin:10px 0;
+}
+
+/* NFT КАРТОЧКИ */
+.nft-card{
+ position:relative;
+ background:linear-gradient(145deg,#272c56,#10162c);
+ border:1px solid #6273bb;
+ border-radius:18px;padding:15px;
+ text-align:center;overflow:hidden;
+}
+.nft-card:before{
+ content:"";position:absolute;inset:-50%;
+ background:linear-gradient(120deg,transparent,rgba(255,255,255,.12),transparent);
+ transform:rotate(25deg);
+ animation:shine 4s infinite;
+}
+@keyframes shine{
+ 0%{transform:translateX(-100%) rotate(25deg)}
+ 100%{transform:translateX(100%) rotate(25deg)}
+}
+.nft-image{
+ height:145px;border-radius:13px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:85px;
+ background:radial-gradient(circle,#5368b5,#171d43 70%);
+ margin-bottom:12px;
+ position:relative;
+}
+.nft-label{
+ color:#aabaff;font-size:11px;
+ letter-spacing:2px;text-transform:uppercase;
+}
+.nft-name{font-size:18px;margin:8px}
+.nft-value{color:#ffd65a;font-weight:bold}
+
+/* КОЛЕСО */
+.wheel-area{
+ display:flex;justify-content:center;
+ align-items:center;position:relative;
+ padding:25px 0;
+}
+.pointer{
+ position:absolute;top:7px;z-index:5;
+ width:0;height:0;
+ border-left:17px solid transparent;
+ border-right:17px solid transparent;
+ border-top:35px solid #ffd65a;
+ filter:drop-shadow(0 3px 5px #000);
+}
+.wheel{
+ width:min(310px,75vw);
+ height:min(310px,75vw);
+ border-radius:50%;
+ border:9px solid #ffd65a;
+ position:relative;
+ background:conic-gradient(
+ #ffbd4a 0deg 45deg,
+ #3d58a8 45deg 90deg,
+ #9d54d7 90deg 135deg,
+ #263c77 135deg 180deg,
+ #ffbd4a 180deg 225deg,
+ #3d58a8 225deg 270deg,
+ #9d54d7 270deg 315deg,
+ #263c77 315deg 360deg
+ );
+ box-shadow:0 0 25px #4866ce66,0 0 55px #ffca4666;
+ transition:transform 5s cubic-bezier(.12,.75,.12,1);
+}
+.wheel-label{
+ position:absolute;left:50%;top:50%;
+ width:65px;height:65px;margin:-32px;
+ display:flex;align-items:center;justify-content:center;
+ font-weight:bold;font-size:13px;color:white;
+ text-shadow:0 2px 3px black;
+}
+.wheel-label:nth-child(1){transform:rotate(22.5deg) translateY(-105px) rotate(-22.5deg)}
+.wheel-label:nth-child(2){transform:rotate(67.5deg) translateY(-105px) rotate(-67.5deg)}
+.wheel-label:nth-child(3){transform:rotate(112.5deg) translateY(-105px) rotate(-112.5deg)}
+.wheel-label:nth-child(4){transform:rotate(157.5deg) translateY(-105px) rotate(-157.5deg)}
+.wheel-label:nth-child(5){transform:rotate(202.5deg) translateY(-105px) rotate(-202.5deg)}
+.wheel-label:nth-child(6){transform:rotate(247.5deg) translateY(-105px) rotate(-247.5deg)}
+.wheel-label:nth-child(7){transform:rotate(292.5deg) translateY(-105px) rotate(-292.5deg)}
+.wheel-label:nth-child(8){transform:rotate(337.5deg) translateY(-105px) rotate(-337.5deg)}
+.wheel-center{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ width:65px;height:65px;border-radius:50%;
+ background:#ffd65a;border:5px solid #fff;
+ display:flex;align-items:center;justify-content:center;
+ color:#171717;font-size:25px;z-index:2;
+ box-shadow:0 0 20px #ffd65a;
+}
+.history{
+ background:#202a43;padding:12px;
+ border-radius:8px;margin:8px 0;font-size:14px;
+}
+footer{text-align:center;padding:30px;color:#77829e;font-size:12px}
+@media(max-width:600px){
+ .container{padding:15px}
+ .wheel{width:280px;height:280px}
+ .wheel-label:nth-child(n){transform-origin:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⭐ ФРИ ЛУДКА ЗОХЕРА</div>
+ <div class="balance">⭐ <span id="headerBalance">10000000</span></div>
+</header>
+
+<div class="container">
+
+<div class="profile">
+ <div>
+  <h2>👤 Игрок Зохера</h2>
+  <div class="muted">Твоя игровая территория</div>
+ </div>
+ <div>
+  <div class="muted">ТВОЙ БАЛАНС</div>
+  <h2 style="color:#ffd65a">⭐ <span id="profileBalance">10000000</span></h2>
+ </div>
+</div>
+
+<div class="tabs">
+ <button class="tab active" onclick="showTab('home',this)">🏠 Главная</button>
+ <button class="tab" onclick="showTab('cases',this)">🎁 Кейсы</button>
+ <button class="tab" onclick="showTab('nft',this)">💎 Telegram NFT</button>
+ <button class="tab" onclick="showTab('wheel',this)">🎡 Колесо</button>
+ <button class="tab" onclick="showTab('upgrade',this)">⚡ Апгрейд</button>
+ <button class="tab" onclick="showTab('profile',this)">👤 Профиль</button>
+</div>
+
+<!-- ГЛАВНАЯ -->
+<div class="section active" id="home">
+ <h2 class="title">🔥 Добро пожаловать!</h2>
+ <div class="game">
+  <div style="font-size:75px">🎁</div>
+  <h2>Фри лудка Зохера</h2>
+  <p class="muted">Кейсы • NFT • Колесо удачи • Апгрейды</p>
+  <h1 style="color:#ffd65a;margin:20px">10 000 000 ⭐</h1>
+  <p class="muted">Твои стартовые игровые звёзды</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🎁</div><h3>Кейсы</h3>
+   <p>Открывай виртуальные награды</p>
+   <button onclick="go('cases',1)">Открыть</button>
+  </div>
+  <div class="card">
+   <div class="emoji">💎</div><h3>Telegram NFT</h3>
+   <p>Коллекция виртуальных подарков</p>
+   <button onclick="go('nft',2)">Смотреть</button>
+  </div>
+  <div class="card">
+   <div class="emoji">🎡</div><h3>Колесо</h3>
+   <p>Запусти колесо и получи баллы</p>
+   <button onclick="go('wheel',3)">Крутить</button>
+  </div>
+ </div>
+</div>
+
+<!-- КЕЙСЫ -->
+<div class="section" id="cases">
+ <h2 class="title">🎁 Магазин кейсов</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">📦</div><h3>Обычный кейс</h3>
+   <p>Виртуальные награды</p>
+   <div class="price">1 000 ⭐</div>
+   <button onclick="openCase(1000)">Открыть</button>
+  </div>
+  <div class="card">
+   <div class="emoji">💎</div><h3>Алмазный кейс</h3>
+   <p>Особые награды</p>
+   <div class="price">10 000 ⭐</div>
+   <button onclick="openCase(10000)">Открыть</button>
+  </div>
+  <div class="card">
+   <div class="emoji">👑</div><h3>Королевский кейс</h3>
+   <p>Премиальные награды</p>
+   <div class="price">50 000 ⭐</div>
+   <button onclick="openCase(50000)">Открыть</button>
+  </div>
+ </div>
+ <div class="game"><div class="result" id="caseResult">Ожидание открытия...</div></div>
+</div>
+
+<!-- NFT -->
+<div class="section" id="nft">
+ <h2 class="title">💎 Telegram NFT Collection</h2>
+ <p class="muted" style="margin-bottom:20px">
+  Виртуальная коллекция подарков. Покупки здесь не создают реальные Telegram NFT.
+ </p>
+ <div class="grid">
+  <div class="nft-card">
+   <div class="nft-image">💝</div>
+   <div class="nft-label">COLLECTION 001</div>
+   <div class="nft-name">Heart Gift</div>
+   <div class="nft-value">5 000 ⭐</div>
+   <button style="margin-top:15px" onclick="buyNft('Heart Gift',5000)">Получить</button>
+  </div>
+  <div class="nft-card">
+   <div class="nft-image">🚀</div>
+   <div class="nft-label">COLLECTION 002</div>
+   <div class="nft-name">Rocket</div>
+   <div class="nft-value">15 000 ⭐</div>
+   <button style="margin-top:15px" onclick="buyNft('Rocket',15000)">Получить</button>
+  </div>
+  <div class="nft-card">
+   <div class="nft-image">💎</div>
+   <div class="nft-label">COLLECTION 003</div>
+   <div class="nft-name">Diamond</div>
+   <div class="nft-value">30 000 ⭐</div>
+   <button style="margin-top:15px" onclick="buyNft('Diamond',30000)">Получить</button>
+  </div>
+  <div class="nft-card">
+   <div class="nft-image">🎂</div>
+   <div class="nft-label">COLLECTION 004</div>
+   <div class="nft-name">Birthday Cake</div>
+   <div class="nft-value">50 000 ⭐</div>
+   <button style="margin-top:15px" onclick="buyNft('Birthday Cake',50000)">Получить</button>
+  </div>
+  <div class="nft-card">
+   <div class="nft-image">🧸</div>
+   <div class="nft-label">COLLECTION 005</div>
+   <div class="nft-name">Plush Pepe</div>
+   <div class="nft-value">100 000 ⭐</div>
+   <button style="margin-top:15px" onclick="buyNft('Plush Pepe',100000)">Получить</button>
+  </div>
+  <div class="nft-card">
+   <div class="nft-image">🏆</div>
+   <div class="nft-label">COLLECTION 006</div>
+   <div class="nft-name">Golden Trophy</div>
+   <div class="nft-value">250 000 ⭐</div>
+   <button style="margin-top:15px" onclick="buyNft('Golden Trophy',250000)">Получить</button>
+  </div>
+ </div>
+
+ <h2 class="title" style="margin-top:30px">🎒 Моя коллекция</h2>
+ <div class="grid" id="myNfts">
+  <p class="muted">Пока здесь пусто. Получи свой первый подарок!</p>
+ </div>
+</div>
+
+<!-- КОЛЕСО -->
+<div class="section" id="wheel">
+ <h2 class="title">🎡 Колесо удачи</h2>
+ <div class="game">
+  <p class="muted">Запускай колесо и смотри, какой приз выпадет!</p>
+  <div class="wheel-area">
+   <div class="pointer"></div>
+   <div class="wheel" id="wheel">
+    <div class="wheel-label">1K</div>
+    <div class="wheel-label">5K</div>
+    <div class="wheel-label">10K</div>
+    <div class="wheel-label">25K</div>
+    <div class="wheel-label">50K</div>
+    <div class="wheel-label">100K</div>
+    <div class="wheel-label">NFT</div>
+    <div class="wheel-label">0</div>
+   </div>
+   <div class="wheel-center">⭐</div>
+  </div>
+  <div class="result" id="wheelResult">Колесо готово к запуску!</div>
+  <button id="wheelButton" onclick="spinWheel()">🎡 КРУТИТЬ КОЛЕСО</button>
+ </div>
+</div>
+
+<!-- АПГРЕЙД -->
+<div class="section" id="upgrade">
+ <h2 class="title">⚡ Апгрейд</h2>
+ <div class="game">
+  <div style="font-size:70px">⚡</div>
+  <h2>Улучшение баланса</h2>
+  <p class="muted">Введи количество виртуальных звёзд</p>
+  <input id="upgradeAmount" type="number" placeholder="Например: 10000" min="1">
+  <div class="result" id="upgradeResult">Готов к улучшению?</div>
+  <button onclick="upgrade()">УЛУЧШИТЬ</button>
+ </div>
+</div>
+
+<!-- ПРОФИЛЬ -->
+<div class="section" id="profile">
+ <h2 class="title">👤 Профиль</h2>
+ <div class="game">
+  <div style="font-size:70px">👤</div>
+  <h2>Игрок Зохера</h2>
+  <p class="muted">Коллекционер виртуальных подарков</p>
+  <h2 style="color:#ffd65a;margin:20px">⭐ <span id="profileBalance2">10000000</span></h2>
+  <p class="muted">Игровой баланс</p>
+ </div>
+ <h3>📜 История операций</h3>
+ <div id="history"></div>
+ <button onclick="resetGame()" style="background:#e65d65;margin-top:20px">Сбросить прогресс</button>
+</div>
+
+</div>
+
+<footer>
+ ФРИ ЛУДКА ЗОХЕРА © 2026<br><br>
+ Демонстрационная игра. Все звёзды и NFT здесь виртуальные.
+</footer>
+
+<script>
+let balance=10000000;
+let wheelUsed=false;
+let wheelRotation=0;
+let nfts=[];
+
+function fmt(n){return Math.floor(n).toLocaleString('ru-RU')}
+
+function updateBalance(){
+ document.getElementById('headerBalance').textContent=fmt(balance);
+ document.getElementById('profileBalance').textContent=fmt(balance);
+ document.getElementById('profileBalance2').textContent=fmt(balance);
+}
+
+function showTab(id,btn){
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(btn)btn.classList.add('active');
+}
+
+function go(id,index){
+ showTab(id,document.querySelectorAll('.tab')[index]);
+}
+
+function log(text){
+ const h=document.getElementById('history');
+ const div=document.createElement('div');
+ div.className='history';
+ div.textContent=text;
+ h.prepend(div);
+}
+
+function change(amount,reason){
+ balance+=amount;
+ updateBalance();
+ log(reason+' : '+(amount>=0?'+':'')+fmt(amount)+' ⭐');
+}
+
+function openCase(price){
+ if(balance<price){
+  document.getElementById('caseResult').textContent='❌ Недостаточно звёзд!';
+  return;
+ }
+ change(-price,'Открытие кейса');
+ const reward=Math.floor(Math.random()*price*1.8);
+ change(reward,'Награда из кейса');
+ document.getElementById('caseResult').textContent='🎉 Получено '+fmt(reward)+' ⭐!';
+}
+
+function buyNft(name,price){
+ if(balance<price){
+  alert('Недостаточно звёзд!');
+  return;
+ }
+ change(-price,'Получение NFT '+name);
+ nfts.push(name);
+ renderNfts();
+}
+
+function renderNfts(){
+ const box=document.getElementById('myNfts');
+ box.innerHTML='';
+ const icons={
+  'Heart Gift':'💝','Rocket':'🚀','Diamond':'💎',
+  'Birthday Cake':'🎂','Plush Pepe':'🧸','Golden Trophy':'🏆'
+ };
+ if(!nfts.length){
+  box.textContent='Пока здесь пусто.';
+  return;
+ }
+ nfts.forEach(name=>{
+  const card=document.createElement('div');
+  card.className='nft-card';
+  const picture=document.createElement('div');
+  picture.className='nft-image';
+  picture.textContent=icons[name]||'🎁';
+  const title=document.createElement('div');
+  title.className='nft-name';
+  title.textContent=name;
+  const label=document.createElement('div');
+  label.className='nft-label';
+  label.textContent='МОЯ КОЛЛЕКЦИЯ';
+  card.append(picture,label,title);
+  box.append(card);
+ });
+}
+
+function spinWheel(){
+ if(wheelUsed){
+  document.getElementById('wheelResult').textContent='Вращение уже использовано!';
+  return;
+ }
+ wheelUsed=true;
+ const button=document.getElementById('wheelButton');
+ button.disabled=true;
+ document.getElementById('wheelResult').textContent='🎡 Колесо вращается...';
+
+ const prizes=[
+  {value:1000,label:'1 000 ⭐'},
+  {value:5000,label:'5 000 ⭐'},
+  {value:10000,label:'10 000 ⭐'},
+  {value:25000,label:'25 000 ⭐'},
+  {value:50000,label:'50 000 ⭐'},
+  {value:100000,label:'100 000 ⭐'},
+  {value:150000,label:'150 000 ⭐'},
+  {value:0,label:'Без приза'}
+ ];
+
+ const index=Math.floor(Math.random()*prizes.length);
+ const prize=prizes[index];
+
+ // Сектор центрируется под верхней стрелкой.
+ const sector=360/8;
+ const target=(360-index*sector-sector/2+360)%360;
+ const extra=360*6;
+ wheelRotation+=extra+target;
+ const wheel=document.getElementById('wheel');
+ wheel.style.transform='rotate('+wheelRotation+'deg)';
+
+ setTimeout(()=>{
+  if(prize.value>0){
+   change(prize.value,'Выигрыш колеса');
+   document.getElementById('wheelResult').textContent=
+    '🎉 ПОБЕДА! '+prize.label;
+  }else{
+   document.getElementById('wheelResult').textContent=
+    '😢 В этот раз без приза!';
+   log('Колесо: без приза');
+  }
+  button.textContent='ВРАЩЕНИЕ ЗАВЕРШЕНО';
+ },5100);
+}
+
+function upgrade(){
+ const amount=Math.floor(Number(document.getElementById('upgradeAmount').value));
+ const result=document.getElementById('upgradeResult');
+ if(!Number.isFinite(amount)||amount<=0){
+  result.textContent='Введи правильную сумму!';
+  return;
+ }
+ if(amount>balance){
+  result.textContent='Недостаточно звёзд!';
+  return;
+ }
+ change(-amount,'Апгрейд');
+ if(Math.random()<.45){
+  change(amount*2,'Успешный апгрейд');
+  result.textContent='🔥 УСПЕХ! Выигрыш '+fmt(amount*2)+' ⭐';
+ }else{
+  result.textContent='😢 Не получилось. Попробуй снова!';
+ }
+}
+
+function resetGame(){
+ if(confirm('Сбросить весь прогресс?')){
+  balance=10000000;
+  wheelUsed=false;
+  wheelRotation=0;
+  nfts=[];
+  document.getElementById('wheel').style.transition='none';
+  document.getElementById('wheel').style.transform='rotate(0deg)';
+  setTimeout(()=>{
+   document.getElementById('wheel').style.transition='transform 5s cubic-bezier(.12,.75,.12,1)';
+  },50);
+  document.getElementById('wheelButton').disabled=false;
+  document.getElementById('wheelButton').textContent='🎡 КРУТИТЬ КОЛЕСО';
+  document.getElementById('history').innerHTML='';
+  document.getElementById('caseResult').textContent='Ожидание открытия...';
+  document.getElementById('wheelResult').textContent='Колесо готово к запуску!';
+  document.getElementById('upgradeResult').textContent='Готов к улучшению?';
+  renderNfts();
+  updateBalance();
+ }
+}
+
+updateBalance();
+renderNfts();
+</script>
+
+</body>
+</html>
